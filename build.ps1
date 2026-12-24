@@ -6,7 +6,8 @@ $deps=(Get-Content App/obj/project.assets.json -Raw | ConvertFrom-Json)
 $packages=$deps.packageFolders.PSObject.Properties.Name | Select-Object -First 1
 $runtime=$deps.libraries.PSObject.Properties.Name | Where-Object {$_ -match '^Microsoft\.(NETCore|WindowsDesktop)\.App\.Runtime\.win-x64/'}
 if(!$runtime){$runtime='microsoft.netcore.app.runtime.win-x64','microsoft.windowsdesktop.app.runtime.win-x64' | ForEach-Object {(Get-ChildItem (Join-Path $packages $_) -Directory | Sort-Object {[version]$_.Name} -Descending | Select-Object -First 1).FullName}}
-$notice=@('NAudio 3.4.0 (MIT) Copyright (c) Mark Heath 2026','https://github.com/naudio/NAudio','')
+$notice=@(Get-Content LICENSE,THIRD_PARTY_NOTICES.md -Encoding UTF8)
+$notice+=''
 foreach($folder in $runtime){
     $path=if([IO.Path]::IsPathRooted($folder)){$folder}else{Join-Path $packages $folder}
     $notice+=Get-ChildItem $path -File | Where-Object Name -Match '^(LICENSE|THIRD-PARTY-NOTICES)' | Get-Content

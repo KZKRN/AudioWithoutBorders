@@ -4,7 +4,13 @@
 
 将多台 Windows 电脑的声音通过局域网汇集到一副耳机，在主机上分别调节音量和静音。
 
-[下载安装包](https://github.com/KZKRN/AudioWithoutBorders/releases/latest) · [架构与协议](ARCHITECTURE.md)
+[下载安装包](https://github.com/KZKRN/AudioWithoutBorders/releases/latest) · [架构与协议](ARCHITECTURE.md) · [隐私说明](PRIVACY.md) · [安全报告](SECURITY.md)
+
+本项目代码与文档使用 [MIT 许可证](LICENSE)。图标与依赖的许可见[版权与第三方声明](THIRD_PARTY_NOTICES.md)。本项目独立开发，与微软及 Mouse Without Borders 无隶属关系，未获微软赞助或背书。
+
+**只在可信网络中使用。** 从机会发送所选端点上的所有可采集声音。主机静音或收至托盘后仍会传输，停止分享请在从机断开。
+
+v0.1.1 的 Windows x64 MSI 尚未签名。SHA-256 为 `7d00ff3aa763346c333c89cb6723a80bc95dcec8ad89ad4e70cac06a4f841a86`。
 
 配对密钥默认用星号遮挡。点击「显示」查看，点击「隐藏」或切换窗口重新遮挡。主机可直接复制密钥，剪贴板及其同步服务将收到明文，请注意保密。
 
