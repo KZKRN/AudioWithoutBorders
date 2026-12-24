@@ -1,0 +1,21 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Audio Without Borders" Manufacturer="AudioWithoutBorders" Version="0.1.1" Scope="perUser" UpgradeCode="9D1C919B-7F61-44D6-AB34-609B680DA4B4">
+    <Icon Id="AWB.ico" SourceFile="../App/AWB.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="AWB.ico"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer version is installed." />
+    <MediaTemplate EmbedCab="yes"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLDIR" Name="AudioWithoutBordersApp">
+        <Component Id="Application" Guid="17E481F6-2990-44D3-9B97-CA606796585A">
+          <File Id="Program" Source="../dist/v0.1.1/win-x64/AudioWithoutBorders.exe"/>
+          <File Source="../NOTICE.txt"/>
+          <RegistryValue Root="HKCU" Key="Software\AudioWithoutBorders" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+          <RemoveFolder Id="RemoveApp" On="uninstall"/>
+          <Shortcut Id="StartLink" Directory="ProgramMenuFolder" Name="Audio Without Borders" Target="[#Program]" WorkingDirectory="INSTALLDIR"/>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <Feature Id="Main"><ComponentRef Id="Application"/></Feature>
+  </Package>
+</Wix>
